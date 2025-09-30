@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Tài Khoản</title>
+    <link rel="stylesheet" href="../admin/css/cssChung.css">
+    <link rel="stylesheet" href="./css/QLTaiKhoan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <div class="header">
+        <a href="./admin.html" class="header-logo">ADMIN</a>
+        <i class="fa-solid fa-power-off"></i> <a href="../dangnhap.html">Đăng xuất</a>
+        <p class="header-title">HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+    </div>
+    <hr class="hr1">
+    <hr class="hr2">
+    <!-- end header -->
+    <div class="content-container">
+        <div class="sidebar-menu">
+            <div class="sidebar">
+                <ul class="menu">
+                    <li><a class="main-menu" href="#">Trang chủ</a></li>
+
+                    <li>
+                        <a class="main-menu" href="#">Bán hàng <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="./QLSanPham.html">Danh sách sản phẩm</a></li>
+                            <li><a href="#">Khách hàng</a></li>
+                            <li><a href="#">Hóa đơn bán</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a class="main-menu" href="#">Nhập hàng <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="./QLNhapHang.html">Hóa đơn nhập</a></li>
+                            <li><a href="#">Hãng sản xuất</a></li>
+                            <li><a href="#">Nhà cung cấp</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a class="main-menu" href="#">Danh mục<i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Sản phẩm</a></li>
+                            <li><a href="#">Slide show</a></li>
+                            <li><a href="#">Quảng cáo</a></li>
+                            <li><a href="#">Người dùng</a></li>
+
+                        </ul>
+                    </li>
+
+                    <li><a class="main-menu" href="#">Tài khoản</a></li>
+
+                </ul>
+            </div>
+
+        </div>
+        <!-- end sidebar-menu -->
+
+        <div class="main-content">
+            <div class="main-content__title">
+                <i class="fa-solid fa-circle-right"></i>
+                <h2>Quản lý tài khoản</h2>
+            </div>
+            <div class="frame-content">
+                <div class="content-item" id="tai-khoan">
+                    <div class="colum12">
+                        <div class="cot1">
+                            <div class="card-header">
+                                <h2>Nhập thông tin tài khoản</h2>
+                            </div>
+                            <form>
+                                <div class="title-input">
+                                    <h4>User</h4>
+                                </div>
+                                <div class="input-box">
+                                    <input type="text" id="user_tk">
+                                </div>
+                                <div class="title-input">
+                                    <h4>Password</h4>
+                                </div>
+                                <div class="input-box">
+                                    <input type="password" id="passwordtk">
+                                </div>
+                                <div class="title-input">
+                                    <h4>Quyền</h4>
+                                </div>
+                                <div class="input-box">
+                                    <select name="loaitk" id="loaitk">
+                                        <option value="choose">-Chọn Quyền-</option>
+                                        <option value="admin">Admin</option>
+                                        <option value="user">User</option>
+                                    </select>
+                                </div>
+                                <div class="list-btn">
+                                    <button type="button" class="btn-form" onclick="Themtk()">Thêm</button>
+                                    <button type="button" class="btn-form" onclick="Capnhattk()">Cập nhật</button>
+                                    <button type="button" class="btn-form" onclick="NhapMoitk()">Nhập lại</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="cot2">
+                            <div class="card-header">
+                                <h2>Danh sách tài khoản</h2>
+                                <h4>Tổng : <span id="tonglstk">0</span></h4>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <td>Tài Khoản</td>
+                                        <td>Mật Khẩu</td>
+                                        <td>Quyền</td>
+                                        <td>Thao Tác</td>
+                                    </tr>
+                                </thead>
+                                <tbody id="listlstaikhoan">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end frame-content -->
+
+        </div>
+        <!--end main-content -->
+    </div>
+    <!-- end content-container -->
+
+    <script>
+        $(document).ready(function () {
+            // Ẩn tất cả các submenu khi tải trang
+            $(".submenu").hide();
+
+            // Hiển thị submenu khi click vào menu item chứa submenu
+            $(".menu > li").click(function () {
+                // Ẩn tất cả các submenu khác
+                $(".submenu").not($(this).children(".submenu")).slideUp();
+
+                // Hiển thị hoặc ẩn submenu của menu item hiện tại
+                $(this).children(".submenu").stop(true, true).slideDown();
+            });
+        });
+
+    </script>
+
+    <script src="/admin/JS/QLTaiKhoan.js"></script>
+</body>
+
+</html>

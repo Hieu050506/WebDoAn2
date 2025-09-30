@@ -1,0 +1,271 @@
+:root{
+    --ocean:#33ccff;
+    --grean: #2fcf21;
+    --white: #fff;
+    --grey: #f5f5f5;
+    --black1: #222;
+    --black2: #999;
+}
+
+/* main-content */
+.main-content {
+    display: inline-block;
+    width: 1290px;
+    height: 600px;
+    /* background-color: aqua; */
+    margin: 0 auto;
+    margin-left: 20px;
+  }
+  /* end main-content */
+  
+/* main-content__title */
+.main-content__title i {
+    font-size: 30px;
+  }
+  .main-content__title h2 {
+    display: inline-block;
+    font-weight: 500;
+  }
+  
+  /* end main-content__title */
+
+.card-box{
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-gap: 30px;
+}
+.card-box .card{
+    position: relative;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+}
+.card-box .card .numbers{
+    position: relative;
+    font-weight: 500;
+    font-size: 2.5em;
+    color: aqua;
+}
+.card-box .card .card-name{
+    color: rgb(0, 0, 0);
+    font-size: 1.1em;
+    margin-top: 5px;
+}
+.card-box .card .icon-box{
+    font-size: 3.5em;
+    color: var(--black2);
+}
+.card-box .card:hover{
+  background-color: #f4b106e7;
+}
+.card-box .card:hover .numbers,
+.card-box .card:hover .card-name,
+.card-box .card:hover .icon-box{
+    color: var(--white);
+}
+.details
+{
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-gap: 30px;
+    margin-top: 10px;
+}
+.details .recentorders{
+    position: relative;
+    display: grid;
+    min-height: 450px;
+    background: var(--white);
+    padding: 20px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+    border-radius: 20px;
+}
+.card-header h2{
+    font-weight: 600;
+    color: var(--blue);
+}
+.card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.details table{
+    width: 100%;
+    border-collapse: collapse;
+}
+.details table thead td, 
+.cot1 table thead td,
+.cot2 table thead td{
+    font-weight: 600;
+}
+.details .recentorders table tr{
+    color: var(--black1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.details .recentorders table tr:last-child{
+    border-bottom: none;
+}
+.details .recentorders table tbody tr:hover{
+    background: var(--blue);
+    color: var(--white);
+}
+.details .recentorders table tr td,
+.recentcustomers table tr td,
+.cot1 table tr td,
+.cot2 table tr td{
+    padding: 10px;
+}
+.details .recentorders table tr td:last-child,
+.cot2 table tr td:last-child{
+    text-align: end;
+}
+.details .recentorders table tr td:nth-child(3),
+.cot2 table tr td:nth-child(5)
+{
+    text-align: end;
+}
+.cot2 table tr td:nth-child(4)
+{
+    text-align: center;
+}
+.recentcustomers{
+    position: relative;
+    display: grid;
+    min-height: 450px;
+    padding: 20px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+    border-radius: 20px;
+    background: var(--white);
+}
+.recentcustomers table tr:hover{
+    background: var(--blue);
+    color: var(--white);
+}
+.recentcustomers table tr td:last-child{
+    text-align: end;
+}
+/* (content) san pham + khach hang + don hang================================== */
+.colum12{
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 30px;
+    margin-top: 10px;
+}
+#don-hang .colum12{
+    grid-template-columns:2fr 1fr;
+}
+.colum12 .cot1{
+    position: relative;
+    min-height: 650px;
+    background: var(--white);
+    padding: 20px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+    border-radius: 20px;
+}
+.colum12 .cot2{
+    position: relative;
+    min-height: 650px;
+    background: var(--white);
+    padding: 20px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+    border-radius: 20px;
+}
+.cot2 table{
+    padding: 0;
+}
+.cot1 table,
+.cot2 table{
+    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+}
+.input-box, .title-input, select{
+    padding: 10px 8px 0px 8px;
+    width: 100%;
+}
+.title-input h4{
+    font-weight: 400;
+}
+.input-box input, select{
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.list-btn{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-gap: 15px;
+    margin-top: 15px;
+}
+.btn-form{
+    color: var(--black1);
+    background: var(--ocean);
+    min-width: 90px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+}
+.btn-form:hover{
+    cursor: pointer;
+}
+.btn-action {
+    background-color: #fff; /* Màu nền trắng */
+    color: #333; /* Màu chữ xám đậm */
+    border: 1px solid #ccc; /* Viền xám nhạt */
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; /* Hiệu ứng chuyển đổi màu nền và màu chữ */
+}
+
+.btn-action:hover {
+    background-color: #ddd; /* Màu nền trắng nhạt khi di chuột qua */
+    color: #555; /* Màu chữ xám nhạt khi di chuột qua */
+}
+
+.recentcustomers {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.recentcustomers .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+}
+
+.recentcustomers .card .numbers {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3f51b5; /* Màu sắc theo ý muốn */
+}
+
+.recentcustomers .card .card-name {
+    font-size: 16px;
+    color: #333;
+}
+
+.recentcustomers .card .icon-box {
+    font-size: 36px;
+    color: #3f51b5; /* Màu sắc theo ý muốn */
+}
+

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="../admin/css/cssChung.css">
+    <link rel="stylesheet" href="../admin/css/QLSanPham.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body ng-app="AppBanDienThoai" ng-controller="ProductController">
+    <div class="header">
+        <a href="./admin.html" class="header-logo">ADMIN</a>
+        <i class="fa-solid fa-power-off"></i> <a href="../dangnhap.html">Đăng xuất</a>
+        <p class="header-title">HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+    </div>
+    <hr class="hr1">
+    <hr class="hr2">
+    <!-- end header -->
+    <div class="content-container">
+        <div class="sidebar-menu">
+            <div class="sidebar">
+                <ul class="menu">
+                    <li><a class="main-menu" href="#">Trang chủ</a></li>
+
+                    <li>
+                        <a class="main-menu" href="#">Bán hàng <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="./QLSanPham.html">Danh sách sản phẩm</a></li>
+                            <li><a href="#">Khách hàng</a></li>
+                            <li><a href="#">Hóa đơn bán</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a class="main-menu" href="#">Nhập hàng <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="./QLNhapHang.html">Hóa đơn nhập</a></li>
+                            <li><a href="#">Hãng sản xuất</a></li>
+                            <li><a href="#">Nhà cung cấp</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a class="main-menu" href="#">Danh mục<i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Sản phẩm</a></li>
+                            <li><a href="#">Slide show</a></li>
+                            <li><a href="#">Quảng cáo</a></li>
+                            <li><a href="#">Người dùng</a></li>
+
+                        </ul>
+                    </li>
+
+                    <li><a class="main-menu" href="#">Tài khoản</a></li>
+
+                </ul>
+            </div>
+
+        </div>
+        <!-- end sidebar-menu -->
+
+        <div class="main-content">
+            <div class="wrapper-title-and-control">
+                <div class="main-content__title">
+                    <i class="fa-solid fa-circle-right"></i>
+                    <h2>Quản lý sản phẩm</h2>
+                </div>
+                <div class="search-container">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." id="searchProduct" onkeyup="searchProduct()"
+                        autocomplete="off">
+                    <button type="submit">Tìm kiếm</button>
+                </div>
+
+
+                <div class="control-btn">
+                    <button class="add-btn">Thêm mới</button>
+                    <button class="deleteAll-btn" onclick="deleteAllProducts()">Xóa tất cả</button>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr class="table-title">
+                        <th>STT</th>
+                        <th>Mã sản phẩm</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Ảnh đại diện</th>
+                        <th>Giá tiền</th>
+                        <th>Giá giảm</th>
+                        <th>Số lượng</th>
+                        <th>Sửa</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody class="table-body">
+                </tbody>
+            </table>
+
+            <!-- Modal thêm sản phẩm -->
+            <div id="modal-add-product" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeAddModal()">&times;</span>
+                    <table class="table-modal">
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="text-align: center; font-size: 20px;">Thêm sản phẩm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tên sản phẩm</td>
+                                <td><input type="text" id="newProductName" autocomplete="off"></td>
+                            </tr>
+                            <!-- Phần input hình ảnh trong modal -->
+                            <tr>
+                                <td>Hình ảnh</td>
+                                <td>
+                                    <input type="file" id="newProductImage" accept="image/*"
+                                        onchange="previewNewImage(event)" autocomplete="off">
+                                    <img id="previewNewImage" src="" alt="Preview"
+                                        style="max-width: 200px; display: none;">
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Giá</td>
+                                <td><input type="text" id="newProductPrice" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td>Giảm giá</td>
+                                <td><input type="text" id="newProductDiscount" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td>Số lượng</td>
+                                <td><input type="text" id="newProductQuantity" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;"><button
+                                        onclick="addNewProduct()">Thêm</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- End Modal thêm sản phẩm -->
+
+
+            <!-- Modal sửa sản phẩm -->
+            <div id="modal-edit-product" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeEditModal()">&times;</span>
+                    <table class="table-modal">
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="text-align: center; font-size: 20px;">Sửa sản phẩm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Các trường thông tin sản phẩm cần sửa -->
+                            <tr>
+                                <td>Tên sản phẩm</td>
+                                <td><input type="text" id="editProductName" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td>Hình ảnh</td>
+                                <td>
+                                    <input type="file" id="editProductImage" accept="image/*"
+                                        onchange="previewEditImage(event)" autocomplete="off">
+                                    <img id="previewEditImage" src="" alt="Preview"
+                                        style="max-width: 200px; display: block;">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Giá</td>
+                                <td><input type="text" id="editProductPrice" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td>Giảm giá</td>
+                                <td><input type="text" id="editProductDiscount" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td>Số lượng</td>
+                                <td><input type="text" id="editProductQuantity" autocomplete="off"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    <button onclick="updateProduct()">Cập nhật</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- End Modal sửa sản phẩm -->
+
+            <script>
+                $(document).ready(function () {
+                    // Ẩn tất cả các submenu khi tải trang
+                    $(".submenu").hide();
+
+                    // Hiển thị submenu khi click vào menu item chứa submenu
+                    $(".menu > li").click(function () {
+                        // Ẩn tất cả các submenu khác
+                        $(".submenu").not($(this).children(".submenu")).slideUp();
+
+                        // Hiển thị hoặc ẩn submenu của menu item hiện tại
+                        $(this).children(".submenu").stop(true, true).slideDown();
+                    });
+                });
+
+            </script>
+
+            <script>
+                // Lấy thẻ modal và nút mở modal
+                var modalAdd = document.getElementById("modal-add-product");
+                var addBtn = document.querySelector(".add-btn");
+
+                // Lấy nút đóng modal
+                var closeBtn = document.getElementsByClassName("close-modal")[0];
+
+                // Khi người dùng bấm vào nút "Thêm mới", hiển thị modal
+                addBtn.onclick = function () {
+                    modalAdd.style.display = "block";
+                };
+
+                // Khi người dùng bấm vào nút đóng, ẩn modal
+                closeBtn.onclick = function () {
+                    modalAdd.style.display = "none";
+                };
+
+                // Khi người dùng bấm vào bất kỳ đâu ngoài modal, ẩn modal
+                window.onclick = function (event) {
+                    if (event.target == modalAdd) {
+                        modalAdd.style.display = "none";
+                    }
+                };
+
+                // Hàm để đóng modal sửa sản phẩm
+                function closeEditModal() {
+                    var modalEdit = document.getElementById("modal-edit-product");
+                    modalEdit.style.display = "none";
+                }
+
+
+                // Xử lý khi form được submit
+                // document.getElementById("productForm").addEventListener("submit", function (event) {
+                //     // Ngăn chặn việc submit mặc định của form
+                //     event.preventDefault();
+
+                //     // Đoạn code xử lý thông tin sản phẩm mới ở đây (có thể gửi đi thông tin sản phẩm, hiển thị thông báo, vv.)
+
+                //     // Sau khi xử lý xong, ẩn modal
+                //     modalAdd.style.display = "none";
+                // });
+
+            </script>
+
+            <script>
+                // Hàm để xem trước hình ảnh đã chọn và hiển thị nó trên modal thêm sản phẩm
+                function previewNewImage(event) {
+                    var input = event.target;
+                    var reader = new FileReader();
+
+                    reader.onload = function () {
+                        var preview = document.getElementById('previewNewImage');
+                        preview.src = reader.result;
+                        preview.style.display = 'block'; // Hiển thị hình ảnh xem trước trên modal
+                    }
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            </script>
+
+            <script>
+                // Hàm xem trước hình ảnh đã chọn trong modal sửa sản phẩm
+                function previewEditImage(event) {
+                    var input = event.target;
+                    var reader = new FileReader();
+
+                    reader.onload = function () {
+                        var preview = document.getElementById('previewEditImage');
+                        preview.src = reader.result;
+                        preview.style.display = 'block'; // Hiển thị hình ảnh xem trước trên modal
+                    }
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            </script>
+
+            <script>
+                // Hàm để thêm sản phẩm vào Local Storage và hiển thị lên bảng
+                function addNewProduct() {
+                    // Lấy giá trị từ các trường input trong modal
+                    var productName = document.getElementById('newProductName').value;
+                    var productImage = document.getElementById('newProductImage').value; // Đây là giá trị của đường dẫn file ảnh
+                    var productPrice = document.getElementById('newProductPrice').value;
+                    var productDiscount = document.getElementById('newProductDiscount').value;
+                    var productQuantity = document.getElementById('newProductQuantity').value;
+
+
+                    var fullPath = productImage; // Lấy đường dẫn đầy đủ của tệp hình ảnh đã chọn
+                    var startIndex = (fullPath.indexOf('\\') >= 0 ? fullPath.lastIndexOf('\\') : fullPath.lastIndexOf('/')); // Tìm chỉ số cuối cùng của dấu \ hoặc /
+                    var filename = fullPath.substring(startIndex); // Cắt chuỗi từ chỉ số cuối cùng để lấy tên tệp
+                    if (filename.indexOf('\\') === 0 || filename.indexOf('/') === 0) {
+                        filename = filename.substring(1); // Nếu tên tệp bắt đầu bằng \ hoặc /, loại bỏ ký tự đầu tiên
+                    }
+
+                    // Tạo một đối tượng chứa thông tin sản phẩm
+                    var newProduct = {
+                        name: productName,
+                        image: '/assets/img/hot-promotion/' + filename,
+                        price: productPrice,
+                        discount: productDiscount,
+                        quantity: productQuantity
+                    };
+
+                    //Local Storage là một cơ sở dữ liệu trình duyệt web, cho phép lưu trữ dữ liệu ở dạng key-value.
+                    // Kiểm tra nếu đã có dữ liệu trong Local Storage thì lấy và cập nhật vào mảng products, nếu chưa có thì tạo mảng mới
+                    // Lấy theo key products.
+
+                    //|| []: Phần này đảm bảo rằng nếu không có dữ liệu nào được lưu trong
+                    // Local Storage với khóa 'products' hoặc nếu dữ liệu lấy ra không phải
+                    // là một đối tượng hợp lệ, biểu thức này sẽ gán một mảng rỗng [] cho biến products
+                    var products = JSON.parse(localStorage.getItem('products')) || [];
+
+                    // Thêm sản phẩm mới vào mảng sản phẩm
+                    products.push(newProduct);
+
+                    // Lưu mảng sản phẩm mới vào Local Storage
+                    localStorage.setItem('products', JSON.stringify(products));
+
+                    // Xóa thông tin đã nhập trên modal sau khi thêm sản phẩm thành công
+                    clearModalInputs();
+
+                    // Hiển thị thông báo thêm sản phẩm thành công
+                    showSuccessMessage();
+
+                    // Hiển thị dữ liệu từ Local Storage vào tbody của bảng
+                    displayProducts();
+                }
+
+                // Hàm để hiển thị sản phẩm từ Local Storage vào tbody của bảng
+
+                function displayProducts() {
+                    var tableBody = document.querySelector('.table-body');
+                    tableBody.innerHTML = ''; // Xóa nội dung cũ trong tbody
+
+                    // Lấy danh sách sản phẩm từ Local Storage
+                    var products = JSON.parse(localStorage.getItem('products')) || [];
+
+                    if (products.length === 0) {
+                        // Hiển thị thông báo khi không có sản phẩm
+                        tableBody.innerHTML = '<tr><td colspan="9">Không có sản phẩm nào.</td></tr>';
+                    } else {
+                        // Lặp qua danh sách sản phẩm và hiển thị lên bảng
+                        products.forEach(function (product, index) {
+                            var row = `<tr>
+                            <td>${index + 1}</td>
+                            <td>DT${index + 1}</td>
+                            <td>${product.name}</td>
+                            <td><img src="${product.image}" alt="Product Image" style="max-width: 100px;"></td>
+                            <td>${product.price}</td>
+                            <td>${product.discount}</td>
+                            <td>${product.quantity}</td>
+                            <td><button class="edit-btn" onclick="openEditModal(${index})"><i class="fa-solid fa-pen-to-square"></i></button></td>
+                            <td><button class="delete-btn" onclick="deleteProduct(${index})"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>`;
+                            tableBody.innerHTML += row;
+                        });
+                    }
+                }
+
+                // Hàm để xóa thông tin đã nhập trong modal sau khi thêm sản phẩm
+                function clearModalInputs() {
+                    document.getElementById('newProductName').value = ''; // Xóa giá trị tên sản phẩm
+                    document.getElementById('newProductImage').value = ''; // Xóa giá trị đường dẫn hình ảnh
+                    document.getElementById('previewNewImage').src = ''; // Xóa hình ảnh xem trước
+                    document.getElementById('newProductPrice').value = ''; // Xóa giá trị giá sản phẩm
+                    document.getElementById('newProductDiscount').value = ''; // Xóa giá trị giảm giá
+                    document.getElementById('newProductQuantity').value = ''; // Xóa giá trị số lượng
+                }
+
+                // Hàm để hiển thị thông báo thêm sản phẩm thành công
+                function showSuccessMessage() {
+                    alert('Thêm sản phẩm thành công!');
+                }
+
+
+                // Gọi hàm hiển thị sản phẩm khi trang được tải
+                displayProducts();
+
+            </script>
+
+
+
+            <script>
+                // Hàm để xóa sản phẩm từ Local Storage và hiển thị lại bảng
+                function deleteProduct(index) {
+                    // Lấy danh sách sản phẩm từ Local Storage
+                    var products = JSON.parse(localStorage.getItem('products')) || [];
+
+                    // Kiểm tra xem index có hợp lệ không
+                    if (index >= 0 && index < products.length) {
+                        // Xác nhận từ người dùng trước khi xóa sản phẩm
+                        var confirmation = confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?');
+
+                        if (confirmation) {
+                            // Nếu người dùng chọn "OK" (đồng ý), thực hiện xóa sản phẩm
+                            //1 là số lượng phần tử mà chúng ta muốn xóa từ vị trí chỉ định (index)
+                            products.splice(index, 1);
+
+                            // Cập nhật danh sách sản phẩm mới vào Local Storage
+                            localStorage.setItem('products', JSON.stringify(products));
+
+                            // Hiển thị lại danh sách sản phẩm sau khi xóa
+                            displayProducts();
+
+                            // Hiển thị thông báo xóa sản phẩm thành công (có thể thay đổi nội dung thông báo)
+                            alert('Xóa sản phẩm thành công!');
+                        }
+                    } else {
+                        // Hiển thị thông báo nếu index không hợp lệ
+                        alert('Không thể xóa sản phẩm!');
+                    }
+                }
+
+
+            </script>
+
+
+            <script>
+                // Hàm để xóa tất cả sản phẩm từ Local Storage và hiển thị lại bảng
+                function deleteAllProducts() {
+                    // Xác nhận từ người dùng trước khi xóa tất cả sản phẩm
+                    var confirmation = confirm('Bạn có chắc chắn muốn xóa tất cả sản phẩm không?');
+
+                    if (confirmation) {
+                        // Nếu người dùng chọn "OK" (đồng ý), thực hiện xóa tất cả dữ liệu sản phẩm từ Local Storage
+                        localStorage.removeItem('products');
+
+                        // Hiển thị lại bảng sản phẩm sau khi xóa
+                        displayProducts();
+
+                        // Hiển thị thông báo xóa tất cả sản phẩm thành công (có thể thay đổi nội dung thông báo)
+                        alert('Đã xóa tất cả sản phẩm!');
+                    }
+                }
+
+            </script>
+
+            <script>
+                // Hàm để mở modal sửa sản phẩm và hiển thị thông tin sản phẩm cần sửa
+                function openEditModal(index) {
+                    var products = JSON.parse(localStorage.getItem('products')) || [];
+                    var product = products[index];
+
+                    // Hiển thị modal sửa sản phẩm
+                    var modalEdit = document.getElementById("modal-edit-product");
+                    modalEdit.style.display = "block";
+
+                    // Hiển thị thông tin sản phẩm cần sửa lên modal
+                    document.getElementById('editProductName').value = product.name;
+                    // Hiển thị hình ảnh sản phẩm cần sửa
+                    document.getElementById('previewEditImage').src = product.image;
+                    document.getElementById('editProductPrice').value = product.price;
+                    document.getElementById('editProductDiscount').value = product.discount;
+                    document.getElementById('editProductQuantity').value = product.quantity;
+
+                    // Lưu chỉ số index của sản phẩm đang được sửa vào một thuộc tính data của modal
+                    modalEdit.setAttribute('data-edit-index', index);
+                }
+
+                // Hàm để cập nhật thông tin sản phẩm sau khi sửa và hiển thị lại bảng sản phẩm
+                function updateProduct() {
+                    var modalEdit = document.getElementById("modal-edit-product");
+                    var index = modalEdit.getAttribute('data-edit-index');
+
+                    var products = JSON.parse(localStorage.getItem('products')) || [];
+                    var product = products[index];
+
+                    // Cập nhật thông tin sản phẩm từ các trường input trên modal sửa
+                    product.name = document.getElementById('editProductName').value;
+                    product.price = document.getElementById('editProductPrice').value;
+                    product.discount = document.getElementById('editProductDiscount').value;
+                    product.quantity = document.getElementById('editProductQuantity').value;
+                    // Lấy đường dẫn của tệp hình ảnh từ input
+                    var productImageInput = document.getElementById('editProductImage').value;
+                    // Xử lý để lấy tên tệp từ đường dẫn
+                    var filename = productImageInput.split('\\').pop().split('/').pop(); // Lấy tên tệp
+
+                    // Cập nhật đường dẫn hình ảnh trong đối tượng sản phẩm
+                    product.image = '/assets/img/hot-promotion/' + filename;
+
+                    // Cập nhật thông tin sản phẩm trong mảng sản phẩm
+                    products[index] = product;
+
+                    // Lưu mảng sản phẩm mới vào Local Storage
+                    localStorage.setItem('products', JSON.stringify(products));
+
+                    // Ẩn modal sau khi cập nhật thông tin sản phẩm thành công
+                    modalEdit.style.display = "none";
+
+                    // Hiển thị lại danh sách sản phẩm sau khi cập nhật
+                    displayProducts();
+
+                    // Hiển thị thông báo cập nhật sản phẩm thành công
+                    alert('Cập nhật sản phẩm thành công!');
+                }
+
+            </script>
+
+            <script>
+                function searchProduct() {
+                    var input, filter, table, tr, td, i, txtValue;
+                    input = document.getElementById("searchProduct");
+                    filter = input.value.toUpperCase();
+                    table = document.querySelector(".table");
+                    tr = table.getElementsByTagName("tr");
+
+                    // Lặp qua tất cả các hàng trong bảng sản phẩm và ẩn hoặc hiển thị tùy thuộc vào kết quả tìm kiếm
+                    for (i = 0; i < tr.length; i++) {
+                        td = tr[i].getElementsByTagName("td")[2]; // Thực hiện tìm kiếm trong cột thứ 3 (cột tên sản phẩm)
+                        if (td) {
+                            txtValue = td.textContent || td.innerText;
+                            //Kiểm tra xem giá trị tìm kiếm (filter) có xuất hiện
+                            //trong nội dung của cột tên sản phẩm (txtValue) hay không
+                            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                                tr[i].style.display = "";
+                            } else {
+                                tr[i].style.display = "none";
+                            }
+                        }
+                    }
+                }
+
+            </script>
+</body>
+
+</html>

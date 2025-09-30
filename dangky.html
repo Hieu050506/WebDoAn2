@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Ký</title>
+    <link rel="stylesheet" href="./assets/css/dangky.css" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <body>
+        <!-- Nội dung trang -->
+        <div class="container">
+            <div class="signin">
+                <div style="display: flex;justify-content: center;">
+                    <ul class="wave-menu">
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ul>
+                </div>
+                <h2>Đăng Ký Tài Khoản</h2>
+                <div class="inputBox">
+                    <input type="text" autocomplete="off" name="text" class="input" id="txtUser"
+                        placeholder="Tên người dùng" required>
+                </div>
+                <div class="inputBox">
+                    <input type="password" autocomplete="off" name="text" class="input" id="txtPass"
+                        placeholder="Mật khẩu" required>
+                </div>
+                <div class="inputBox">
+                    <input type="password" autocomplete="off" name="text" class="input" id="txtPassWord"
+                        placeholder="Nhập lại mật khẩu" required>
+                </div>
+                <div class="btn">
+                    <button id="btnRegister" onclick="checksignup()">Đăng Ký</button>
+                </div>
+                <div class="chuacotaikhoan" style="margin-top: 10px;">
+                    Bạn Đã Có Tài Khoản?
+                    <span>
+                        <a href="./dangnhap.html" style="text-decoration: none">
+                            <p style="font-size: 20px; font-weight: bold;">Đăng Nhập</p>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <script src="./assets/JS/taikhoan.js"></script>
+    </body>
+
+</html>
